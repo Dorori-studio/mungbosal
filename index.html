@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>멍보살의 우리 개 사주</title>
+<meta name="claude:search" content="재미로 보는 강아지 관상 테스트예요. 강아지 사진을 올리면 무당 옷을 입은 시추 캐릭터 멍보살이 웃긴 말투로 점괘를 풀어 주고, 원하면 귀와 눈, 꼬리, 몸, 털빛을 골라 풀이를 맞출 수 있어요. 결과는 노란 한지 부적 종이에 붉은 도장이 찍힌 카드로 나와요. 강아지 운세, 반려견 성격 테스트와 비슷한 놀이예요.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yeon+Sung&family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#3b120e;--bg2:#4e1913;--ink:#fbe9c0;--soft:#e7c99a;--gold:#f6d45c;--red:#c4271b;--deep:#8f1a12;--paper:#fff3c4;--pink:#2a1408}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere;position:relative;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;background:url(img/talisman.webp) 0 0/150px auto repeat;opacity:.06;pointer-events:none}
+button,input{font:inherit;color:inherit}
+.wrap{position:relative;max-width:560px;margin:0 auto;padding:12px max(16px,env(safe-area-inset-left,0px)) 40px}
+
+/* 첫 화면 */
+.hero{position:relative;text-align:center;padding:56px 0 14px}
+.hero .flag{position:absolute;right:-6px;top:50px;width:74px;transform:scaleX(-1) rotate(-12deg)}
+.charbox{position:relative;width:min(310px,80vw);margin:6px auto 0}
+.charbox img{display:block;width:100%}
+.charbox .bl{position:absolute;inset:0;transform-origin:16.3% 43.7%}
+.ting{position:absolute;left:0;top:13%;font:400 23px/1 "Yeon Sung",cursive;color:var(--gold);text-shadow:0 2px 0 var(--deep);opacity:0;transform:rotate(-14deg)}
+.bubble{position:relative;display:inline-block;background:var(--paper);color:var(--pink);font:400 22px/1.2 "Yeon Sung",cursive;padding:8px 18px;border-radius:18px;margin-top:8px}
+.bubble::before{content:"";position:absolute;left:50%;top:-9px;margin-left:-9px;border:9px solid transparent;border-top:0;border-bottom-color:var(--paper)}
+h1{font:400 clamp(32px,9.6vw,46px)/1.1 "Yeon Sung",cursive;margin:14px 0 0;color:var(--gold);text-shadow:0 2px 0 var(--deep)}
+
+.panel{background:var(--paper);color:var(--pink);border-radius:22px;padding:20px 18px;border:3px solid var(--red);box-shadow:0 0 0 5px var(--paper),0 0 0 7px var(--red)}
+.field{margin-bottom:20px}
+.field>b,.lab{display:block;font-size:17px;font-weight:700;margin-bottom:8px}
+#drop{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:4/3;border:3px dashed var(--red);border-radius:18px;background:#ffe9a0;cursor:pointer;overflow:hidden;text-align:center;color:var(--deep)}
+#drop img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#ffe9a0}
+#drop .in{font:400 25px/1.2 "Yeon Sung",cursive}
+#drop small{display:block;font:14px/1.4 "Gowun Dodum",sans-serif;margin-top:6px;color:#7a4a2a}
+#drop input{position:absolute;opacity:0;width:1px;height:1px}
+#drop:focus-within{outline:3px solid var(--pink);outline-offset:3px}
+#change{display:none;margin-top:8px;font-size:14px;color:#7a4a2a;text-align:center}
+#name{width:100%;min-height:48px;font-size:17px;padding:10px 14px;border-radius:12px;border:2px solid #e3b830;background:#fffaf0;color:var(--pink)}
+#name:focus{outline:3px solid var(--red);outline-offset:1px}
+details{margin:4px 0 18px}
+summary{min-height:48px;display:flex;flex-wrap:wrap;align-items:center;gap:0 6px;font:400 21px/1.2 "Yeon Sung",cursive;cursor:pointer;color:var(--red);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-size:22px;width:20px}details[open] summary::before{content:"−"}
+summary small{font:14px/1.4 "Gowun Dodum",sans-serif;color:#7a4a2a}
+.hint{font-size:15px;color:#7a4a2a;margin:0 0 14px}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;margin:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid #e3b830;background:#fffaf0;cursor:pointer}
+.chips input:checked+span{background:var(--red);border-color:var(--red);color:#fff}
+.chips input:focus-visible+span{outline:3px solid var(--pink);outline-offset:2px}
+.go{width:100%;min-height:58px;border:0;border-radius:16px;background:var(--red);color:#fff;font:400 27px/1 "Yeon Sung",cursive;cursor:pointer;box-shadow:0 4px 0 var(--deep)}
+.sub{min-height:58px;border-radius:16px;border:2px solid var(--gold);background:transparent;color:var(--gold);cursor:pointer;font-size:17px}
+.clear{width:100%;min-height:48px;font-size:16px;border-color:var(--red);color:var(--red)}
+.go:focus-visible,.sub:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#err{color:var(--red);min-height:24px;margin:8px 0 0;font-size:15px}
+.note{font-size:14px;color:var(--soft);margin:18px 4px 0;text-align:center}
+
+/* 기다리는 화면 */
+#wait{display:none;text-align:center;padding:96px 0 40px}
+#wait .bell{width:90px;transform-origin:50% 0;margin-bottom:-6px}
+#wait .soban{width:min(260px,70vw)}
+#wait p{font:400 25px/1.3 "Yeon Sung",cursive;margin:10px 0 0;color:var(--gold)}
+
+/* 결과 */
+#result{display:none;padding-top:72px}
+.btns{display:flex;gap:10px;margin:16px auto 0;max-width:390px}
+.btns button{flex:1}
+.tip{text-align:center;font-size:14px;color:var(--soft);margin:12px 0 0}
+
+.card{position:relative;max-width:390px;margin:0 auto;color:var(--pink);border:20px solid transparent;border-image:url(img/hanji.webp) 76 fill / 38px stretch;padding:10px 8px 10px;filter:drop-shadow(0 10px 24px rgba(0,0,0,.45))}
+.card .stamp{position:absolute;right:4px;top:4px;width:56px;transform:rotate(10deg);opacity:.92}
+.card h2{font:400 28px/1.1 "Yeon Sung",cursive;color:var(--red);margin:2px 64px 4px 0}
+.open{font:400 17px/1.3 "Yeon Sung",cursive;color:var(--deep);margin:0 64px 8px 0}
+.ph{position:relative;margin-bottom:8px}
+.ph .pic{width:100%;min-height:120px;border:4px solid var(--red);border-radius:12px;overflow:hidden;background:#f6d779;display:flex;justify-content:center;align-items:center;color:var(--deep);font-size:15px}
+.ph .pic img{display:block;max-width:100%;max-height:290px;width:auto;height:auto}
+.ph .peek{position:absolute;right:-10px;bottom:-12px;width:84px}
+.who{text-align:center}
+.who .nm{font:700 15px/1.3 "Gowun Batang",serif;color:var(--deep)}
+.who h3{font:400 23px/1.25 "Yeon Sung",cursive;margin:1px 0 2px}
+.who .gi{font-size:13px;line-height:1.35;color:var(--deep)}
+.rows{position:relative;margin-top:4px;font:13.5px/1.4 "Gowun Batang",serif}
+.rows::before{content:"";position:absolute;inset:10% 15%;background:url(img/talisman.webp) center/contain no-repeat;opacity:.09;pointer-events:none}
+.rows p{position:relative;margin:0;padding:4px 0;border-top:1px dashed rgba(196,39,27,.5)}
+.rows b{color:var(--red);margin-right:6px;font:400 17px/1 "Yeon Sung",cursive}
+.rows .money{font-weight:700}
+.rows .ico{width:20px;height:20px;vertical-align:-4px;margin-right:2px}
+.foot{display:flex;justify-content:space-between;gap:8px;margin-top:4px;font-size:13px;color:var(--deep);border-top:2px solid var(--red);padding:5px 22px 0}
+@media (prefers-reduced-motion:no-preference){
+.charbox .bl{animation:ring 2.2s ease-in-out infinite}
+.charbox .ting{animation:ting 2.2s ease-out infinite}
+.charbox{animation:bob 2.2s ease-in-out infinite}
+@keyframes ring{0%,45%,100%{transform:rotate(0)}5%{transform:rotate(-14deg)}10%{transform:rotate(12deg)}15%{transform:rotate(-12deg)}20%{transform:rotate(10deg)}25%{transform:rotate(-7deg)}30%{transform:rotate(5deg)}36%{transform:rotate(-2deg)}}
+@keyframes ting{0%{opacity:0;transform:rotate(-14deg) translateY(6px)}8%,30%{opacity:1;transform:rotate(-14deg) translateY(-4px)}42%,100%{opacity:0;transform:rotate(-14deg) translateY(-10px)}}
+@keyframes bob{0%,45%,100%{transform:translateY(0)}10%,30%{transform:translateY(-3px)}}
+#wait .bell{animation:sw .3s ease-in-out infinite alternate}
+@keyframes sw{from{transform:rotate(-12deg)}to{transform:rotate(12deg)}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <img class="flag" src="img/obanggi.webp" alt="">
+  <div class="charbox"><img src="img/char-base.webp" alt="무당 옷을 입고 방울을 흔드는 시추 멍보살"><img class="bl" src="img/char-bell.webp" alt=""><span class="ting" aria-hidden="true">딸랑딸랑</span></div>
+  <div class="bubble">보인다 보여, 개 팔자가 보인다!</div>
+  <h1>멍보살의 우리 개 사주</h1>
+</header>
+
+<form id="form" class="panel" novalidate>
+  <div class="field">
+    <label id="drop"><input type="file" id="photo" accept="image/*"><span><span class="in">우리 개 얼굴 사진 올려서<br>관상 보기</span><small>얼굴이 크게 나온 사진이 좋아요.<br>사진은 이 화면 안에서만 쓰여요.</small></span></label>
+    <p id="change">다른 사진으로 바꾸려면 사진을 한 번 더 누르세요.</p>
+  </div>
+  <div class="field">
+    <label class="lab" for="name">강아지 이름</label>
+    <input id="name" type="text" maxlength="12" placeholder="예: 콩이" autocomplete="off">
+  </div>
+  <details id="more"><summary>더 자세한 점괘 보기 <small>(골라도 되고 안 골라도 돼요)</small></summary>
+    <p class="hint">생김새를 고르면 고른 대로 풀이가 맞춰져요. 안 고르면 멍보살이 사진만 보고 풀어 줘요.</p>
+    <div id="groups"></div>
+    <button type="button" class="sub clear" id="clear">고른 것 지우기</button>
+  </details>
+  <button class="go" type="submit">우리 개 점괘 보기</button>
+  <p id="err" role="alert"></p>
+</form>
+<p class="note" id="fine">재미로 보는 점괘예요. 점괘는 사진과 고른 생김새에 따라 정해지고, 품종이나 건강을 실제로 분석하지 않아요.</p>
+
+<div id="wait" aria-live="polite">
+  <img class="bell" src="img/bells.webp" alt=""><br>
+  <img class="soban" src="img/soban.webp" alt="사료 알갱이가 흩어진 작은 소반">
+  <p>멍보살이 사료점을 치는 중…</p>
+</div>
+
+<section id="result" aria-live="polite">
+  <div class="card" id="card"></div>
+  <div class="btns">
+    <button class="go" type="button" id="again">다시 보기</button>
+    <button class="sub" type="button" id="reset">처음부터</button>
+  </div>
+  <p class="tip">마음에 드는 점괘는 화면을 캡처해서 저장해 보세요.</p>
+</section>
+</div>
+
+<script>
+{
+const G=[
+ {id:'ear',q:'귀 모양',opts:[['up','선 귀'],['fold','접힌 귀'],['drop','늘어진 귀']]},
+ {id:'eye',q:'눈 모양',opts:[['round','동그란 눈'],['thin','가는 눈'],['droop','처진 눈']]},
+ {id:'tail',q:'꼬리',opts:[['curl','말린 꼬리'],['straight','곧은 꼬리'],['short','짧은 꼬리']]},
+ {id:'body',q:'몸매',opts:[['shortleg','짧은 다리'],['longleg','긴 다리'],['round','포동포동']]},
+ {id:'fur',q:'털 색',opts:[['white','하얀색'],['black','까만색'],['brown','갈색'],['gold','황금색'],['gray','회색'],['spot','얼룩']]}
+];
+const L={
+ ear:{
+  up:['하늘로 솟은 신내림 받은 귀야. 과자 봉지 소리는 삼 리 밖에서도 듣는다.','안테나 같은 귀로구나. 주인 발소리를 골목 어귀부터 알아챈다.','바짝 선 귀에 기운이 뻗쳐. 제 이름 소리만은 귀신같이 골라 듣는다.'],
+  fold:['복을 접어 넣어 두는 귀야. 들을 말만 골라 듣고 나머지는 접어 두지.','\'안 돼\'는 흘려보내고 \'간식\'만 쏙 받아 듣는 귀로다.','접힌 귀에 장난기가 숨었어. 혼날 땐 귀를 더 접고 불쌍한 척하지.'],
+  drop:['축 늘어진 부처님 귀야. 너그러운 마음에 덕이 넘쳐흐른다.','귓불에 복이 주렁주렁 매달렸구나. 넉넉한 인심의 귀로다.','달려올 때 귀가 먼저 도착하는 귀야. 바람을 부르는 상이로다.']},
+ eye:{
+  round:['사람 홀리는 눈이야. 한 번 마주치면 간식 서랍이 저절로 열린다.','구슬 같은 눈에 빛이 가득해. 세상이 다 신기하고 재밌는 팔자로다.','똘망똘망 꾀 많은 눈이구나. 원하는 건 눈빛으로 다 말하지.'],
+  thin:['실눈 뜨고 사람을 꿰뚫어 보네. 주인 속마음 다 읽고 있어, 쯧쯧.','가늘게 뜬 눈에 도가 텄구나. 세상만사 다 안다는 얼굴이야.','늘 웃는 눈이라 가는 곳마다 복이 따라붙는 상이로다.'],
+  droop:['마음 약한 사람 다 녹이는 눈이야. 이 눈 앞에선 누구도 못 이긴다.','눈꼬리에 정이 뚝뚝 흘러. 한번 정 주면 평생 가는 의리파로다.','억울한 척 한 번이면 혼날 일도 없던 일이 되는 눈이야.']},
+ tail:{
+  curl:['말아 올린 꼬리는 자존심의 깃발! 혼나면 못 들은 척할 팔자야.','도르르 말린 꼬리에 복이 감겼어. 들어온 복은 절대 안 놓친다.','도넛 같은 꼬리로구나. 먹을 복이 꼬리 끝까지 차올랐다.'],
+  straight:['반가우면 반갑다고 온몸으로 말하는 정직한 꼬리로다.','프로펠러처럼 도는 꼬리야. 기분 좋으면 그대로 날아갈 기세구나.','곧게 뻗은 뚝심의 꼬리. 정한 산책 코스는 끝까지 가야 직성이 풀린다.'],
+  short:['짧아도 기쁨이 꽉 찬 꼬리야. 얕보면 큰코다친다.','엉덩이까지 같이 흔드는구나. 온몸으로 복을 부르는 춤이로다.','작은 꼬리가 참 바쁘다. 반가움을 아끼지 않는 인심 좋은 꼬리야.']},
+ body:{
+  shortleg:['땅의 기운을 가까이 받는 다리야. 어디 가든 자리를 잘 잡는다.','종종걸음마다 귀여움이 쏟아져. 사람 발길을 붙잡는 상이로다.','소파에 못 올라가도 걱정 마라. 주인이 들어 올려 줄 팔자다.'],
+  longleg:['천 리를 달리는 다리야. 산책길 어디든 앞장서는 대장 팔자다.','바람의 다리로구나. 공 던지면 공보다 먼저 도착하겠어.','우아하게 걷는 모델 상이야. 어딜 가나 눈길을 받는다.'],
+  round:['곳간 가득 쌀가마 쌓인 몸이야. 복이 꽉꽉 들어찼다.','안아 주고 싶어지는 몸이로다. 평생 사랑받을 품이 넉넉하구나.','동글동글 덕이 둥글게 도는 몸이야. 모두와 두루 잘 지낼 팔자다.']}
+};
+const ANY={
+ ear:['복을 듣는 귀야. 좋은 소식은 남들보다 먼저 듣는다.','귀에 기운이 모였구나. 간식 봉지 소리는 잠결에도 듣는다.','주인 목소리만은 귀신같이 골라 듣는 귀로다.','귀가 바람결도 알아듣는구나. 냉장고 문 여는 소리는 절대 안 놓친다.','복이 귀로 들어오는 상이야. 칭찬 한마디에 하루 종일 신이 난다.','쫑긋 세울 때마다 기운이 모인다. 산책 가자는 말은 속삭여도 듣지.','귀가 넉넉하니 인복도 넉넉하다. 동네 사람들이 다 이름을 불러 주겠구나.','목욕 소리만 나오면 귀가 먼저 숨는구나. 영리한 귀로다.'],
+ eye:['사람 마음 녹이는 눈빛이야. 이 눈 앞에선 누구도 못 이긴다.','눈에 꾀가 반짝여. 원하는 건 눈빛으로 다 말하지.','주인 속마음 다 읽는 눈이야, 쯧쯧.','눈망울에 별이 떴구나. 이 눈빛 한 번이면 산책이 한 바퀴 더 늘어난다.','말보다 눈이 먼저 웃는 상이야. 보는 사람마다 기분이 좋아진다.','눈치 백 단이로다. 주인 기분 안 좋은 날엔 슬쩍 와서 기대 주지.','간식 쪽으로만 시선이 가는 눈이야. 먹을 복이 눈에 다 담겼다.','눈빛이 깊어 속도 깊다. 한번 믿은 사람은 끝까지 믿는 상이로다.'],
+ tail:['반가우면 반갑다고 온몸으로 말하는 꼬리로다.','꼬리에 복이 감겼어. 들어온 복은 절대 안 놓친다.','기분 좋으면 꼬리가 먼저 춤을 추는 팔자야.','꼬리 한 번 흔들면 집안에 웃음꽃이 핀다. 복을 부르는 부채로다.','주인 목소리만 들려도 꼬리가 먼저 대답하는구나.','꼬리가 바쁠수록 집안이 편안한 팔자야. 반가움이 넘쳐흐른다.','꼬리에 신바람이 붙었어. 산책 줄만 봐도 춤판이 벌어지겠다.','살랑살랑 꼬리에 애교가 가득해. 혼나다가도 꼬리 한 번에 끝난다.'],
+ body:['안아 주고 싶어지는 몸이로다. 평생 사랑받을 품이 넉넉하구나.','산책길 어디든 앞장서는 대장 기운이 서렸다.','어딜 가든 제자리를 잘 찾는 복 많은 몸이야.','복이 골고루 퍼진 몸이야. 어디를 쓰다듬어도 복이 묻어난다.','이불 위 명당자리를 귀신같이 찾아내는 몸이로다.','안으면 따끈한 온돌 같은 몸이야. 겨울엔 주인이 먼저 찾을 팔자다.','작아도 기운은 장군감이야. 제 몸보다 큰 인형도 끌고 다니겠어.','뒹굴뒹굴 구르는 재주가 있구나. 늘 느긋하고 편안한 상이다.']};
+const FUR={white:'흰 눈의 기운, 귀인이 알아서 찾아온다',black:'밤하늘의 기운, 집을 지키는 수호신',brown:'구수한 흙의 기운, 정 많고 편안한 상',gold:'황금의 기운, 걸어 다니는 금덩이',gray:'은빛 달의 기운, 신비로운 상',spot:'오방색 기운, 이 복 저 복 다 가졌다'};
+const TITLE_N={up:['동네 순찰대장','골목 보안관','마을 파수꾼'],fold:['방구석 선비','집안 꾀돌이','이불 속 책사'],drop:['인자한 대감','동네 큰어른','복덩이 마님']};
+const TITLE_A={round:['간식 서랍 여는','사람 홀리는','호기심 가득한'],thin:['속을 꿰뚫어 보는','도 통한','늘 웃는'],droop:['마음 녹이는','정 많은','억울한 척 잘하는']};
+const OPEN=['어허, 들어오는 기운부터 범상치 않구나!','가만있자… 이 녀석, 보통 녀석이 아니로다!','쯧쯧, 얼굴에 이미 다 쓰여 있구나.','어이쿠, 신령님이 먼저 알아보시네!','오호라, 방울이 먼저 알아보는구나!','쉿, 신령님이 지금 이 녀석 얘기를 하신다!'];
+const PAST=['전생에 동네 이장이었어. 아직도 산책길을 순찰 도는구나.','전생에 수라간 상궁이었구나. 부엌 냄새에 그리 밝더라니.','전생에 고을 사또였어. 소파 한가운데가 제 동헌인 줄 안다.','전생에 이불 장수였구나. 이불만 보면 파고드는 게 다 이유가 있지.','전생에 서당 훈장님이었어. 주인 하는 짓을 하나하나 지켜보는구나.','전생에 떡집 주인이었구나. 말랑한 것만 보면 눈이 돌아가지.','전생에 등대지기였어. 창밖을 오래 내다보는 게 그 버릇이야.','전생에 주막 주모였구나. 손님만 오면 먼저 달려나가 반기지.'];
+const MONEY=['보인다, 보여! 마르지 않는 주인 지갑에서 간식이 평생 쏟아질 운명이로다!','사주에 간식 창고가 셋이나 있어. 개껌이 끊이지 않을 팔자로다.','손님복이 있구나. 집에 오는 사람마다 간식을 들고 오겠어.','택배 상자는 다 제 것인 줄 아는 녀석이야. 올해 새 장난감 운이 들었다.','재물이 사료 그릇에 쌓이는 상이야. 그릇이 비는 날이 없겠구나!','주인 주머니에서 간식 냄새가 끊이지 않을 운이로다. 코만 대면 나온다!','할머니 할아버지 댁에 가면 간식 보따리가 터지는 팔자야.','올해는 개껌 대운이 들었어. 씹을 거리가 넘쳐 이빨이 바쁘겠구나!'];
+const LOVE=['퇴근길 현관 앞에서 기다리는 그 정성, 주인 사랑이 평생 간다.','도화살이 꼈어! 산책길마다 친구가 줄을 서겠구나.','올겨울 주인 무릎이 이 녀석 전용석이 될 운이다.','마음에 주인 자리가 꽉 찼어. 다른 데 눈 돌릴 틈이 없다.'];
+const HEALTH=['기운이 펄펄 넘쳐! 산책 한 바퀴로는 성에 안 차는 체력이로다.','잠복이 있구나. 푹 자고 나면 기운이 두 배로 차오르는 팔자야.','잘 먹고 잘 뛰고 잘 자는 삼박자가 맞았어. 이만하면 됐다, 됐어.','주인이랑 같이 걷는 날이 많을수록 기운이 더 차오르는 상이다.'];
+const CARE=['올겨울 목욕 운이 들어왔어. 도망가도 소용없다.','소파 밑 공 하나가 애를 태울 운이야. 미리 꺼내 둬라.','택배 기사님과 기싸움할 운이 보인다. 짖어 봤자 상자는 들어온다.','발톱 깎는 날이 다가온다. 숨어 봐도 주인 손은 못 피한다.','양말 한 짝이 사라지는 사건이 생길 운이야. 범인은 가까이 있다.','주인이 간식 숨기는 곳을 바꿀 운이다. 코를 단단히 쓰거라.','비 오는 날 산책을 못 해 시무룩할 운이야. 집에서 공놀이로 액땜해라.'];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('#groups').innerHTML=G.map(g=>`<fieldset><legend><span class="lab">${g.q}</span></legend><div class="chips">${g.opts.map(([v,t])=>`<label><input type="radio" name="${g.id}" id="${g.id}-${v}" value="${v}"><span>${t}</span></label>`).join('')}</div></fieldset>`).join('');
+
+let photoURL='',photoInfo=null,salt=0,last=null;
+$('#photo').addEventListener('change',e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(photoURL)URL.revokeObjectURL(photoURL);
+  photoURL=URL.createObjectURL(f);
+  let old=$('#drop img');if(old)old.remove();
+  const p=document.createElement('img');p.src=photoURL;p.alt='고른 강아지 사진';$('#drop').appendChild(p);
+  $('#change').style.display='block';
+  photoInfo=null;
+  const im=new Image();im.onload=()=>{try{photoInfo=look(im)}catch(_){photoInfo=null}};im.src=photoURL;
+});
+function look(im){
+  const n=48,c=document.createElement('canvas');c.width=c.height=n;
+  const x=c.getContext('2d');x.drawImage(im,0,0,n,n);
+  const d=x.getImageData(0,0,n,n).data;let h=2166136261,R=0,Gn=0,B=0,k=0,L=[];
+  for(let i=0;i<d.length;i+=4){h^=(d[i]>>3)<<10|(d[i+1]>>3)<<5|(d[i+2]>>3);h=Math.imul(h,16777619);
+    const px=(i/4)%n,py=Math.floor(i/4/n);
+    if(px>n*.25&&px<n*.75&&py>n*.25&&py<n*.75){R+=d[i];Gn+=d[i+1];B+=d[i+2];k++;L.push(.3*d[i]+.59*d[i+1]+.11*d[i+2])}}
+  R/=k;Gn/=k;B/=k;const lum=.3*R+.59*Gn+.11*B,mx=Math.max(R,Gn,B),mn=Math.min(R,Gn,B),sat=mx?(mx-mn)/mx:0;
+  const avg=L.reduce((a,b)=>a+b,0)/L.length,sd=Math.sqrt(L.reduce((a,b)=>a+(b-avg)**2,0)/L.length);
+  let fur;
+  if(sd>70)fur='spot';else if(lum>190&&sat<.18)fur='white';else if(lum<70)fur='black';else if(sat<.15)fur='gray';else if(lum>140&&R>B+40)fur='gold';else fur='brown';
+  return {seed:h>>>0,fur};
+}
+
+function hash(s){let h=2166136261;for(const c of s){h^=c.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){let a=seed;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const pick=(r,a)=>a[Math.floor(r()*a.length)];
+function today(){const d=new Date();return `${d.getFullYear()}년 ${d.getMonth()+1}월 ${d.getDate()}일`}
+
+function read(){
+  const v={};for(const g of G){const c=document.querySelector(`input[name="${g.id}"]:checked`);v[g.id]=c?c.value:''}
+  v.name=$('#name').value.trim()||'우리 강아지';return v;
+}
+function reading(v,s){
+  const r=rng(hash(JSON.stringify(v)+'#'+s+'#'+(photoInfo?photoInfo.seed:'')));
+  const fur=v.fur||(photoInfo&&photoInfo.fur)||pick(r,Object.keys(FUR));
+  const part=k=>v[k]?pick(r,L[k][v[k]]):pick(r,ANY[k]);
+  const ta=v.eye?TITLE_A[v.eye]:Object.values(TITLE_A).flat(),tn=v.ear?TITLE_N[v.ear]:Object.values(TITLE_N).flat();
+  const two=r()<.5;
+  return {open:pick(r,OPEN),title:`${pick(r,ta)} ${pick(r,tn)} 상`,fur:FUR[fur],past:pick(r,PAST),
+    rows:[['귀',part('ear')],['눈',part('eye')],['꼬리',part('tail')],['몸',part('body')]],
+    luck:[two?['애정운',pick(r,LOVE)]:['건강운',pick(r,HEALTH)],['조심할 것',pick(r,CARE)]],money:pick(r,MONEY)};
+}
+function render(v,R){
+  const ph=photoURL?`<img src="${photoURL}" alt="${esc(v.name)} 사진">`:'사진 없음';
+  $('#card').innerHTML=`<img class="stamp" src="img/stamp.webp" alt="멍보살 도장">
+   <h2>멍보살의 점괘</h2>
+   <p class="open">${R.open}</p>
+   <div class="ph"><div class="pic">${ph}</div><img class="peek" src="img/mungbosal.webp" alt=""></div>
+   <div class="who"><div class="nm">${esc(v.name)}의 관상</div><h3>${R.title}</h3><div class="gi">${R.fur}</div></div>
+   <div class="rows">
+    <p><b>전생</b>${R.past}</p>
+    ${R.rows.map(([k,t])=>`<p><b>${k}</b>${t}</p>`).join('')}
+    <p class="money"><b><img class="ico" src="img/coin.webp" alt="">재물운</b>${R.money}</p>
+    ${R.luck.map(([k,t],i)=>`<p><b>${i==0?'<img class="ico" src="img/pouch.webp" alt="">':''}${k}</b>${t}</p>`).join('')}
+   </div>
+   <div class="foot"><span>재미로 보는 점괘</span><span>${today()}</span></div>`;
+}
+function show(id){for(const s of ['.hero','#form','#fine','#wait','#result'])$(s).style.display='none';for(const s of id)$(s).style.display='block'}
+function run(){
+  show(['#wait']);window.scrollTo(0,0);
+  render(last,reading(last,salt));
+  setTimeout(()=>{show(['#result']);window.scrollTo(0,0)},1400);
+}
+$('#form').addEventListener('submit',e=>{
+  e.preventDefault();const v=read();
+  const miss=G.filter(g=>!v[g.id]);
+  if(!photoURL&&miss.length){$('#err').textContent='강아지 사진을 올려 주세요. 사진이 없으면 생김새를 모두 골라 주세요.';$('#more').open=true;return}
+  $('#err').textContent='';last=v;salt=0;run();
+});
+$('#clear').addEventListener('click',()=>{for(const i of document.querySelectorAll('#groups input'))i.checked=false});
+$('#again').addEventListener('click',()=>{salt++;run()});
+$('#reset').addEventListener('click',()=>{show(['.hero','#form','#fine']);window.scrollTo(0,0)});
+}
+</script>
+</body>
+</html>
